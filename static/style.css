@@ -1,0 +1,19 @@
+:root {font-family: Inter, "Segoe UI", sans-serif; color:#182e39; background:#f2f6f7}
+* {box-sizing:border-box}
+body {margin:0}
+main {width:min(100% - 2rem, 40rem); margin:clamp(2rem,8vh,5rem) auto}
+header {display:flex; align-items:center; gap:.65rem; font-weight:650}
+header span {background:#124c48; color:white; padding:.2rem .65rem; border-radius:8px; font-size:1.7rem}
+h1 {letter-spacing:-.045em; font-size:clamp(2.35rem,7vw,3.7rem); margin:2.5rem 0 .5rem}
+p, li, footer {line-height:1.6}
+form, section {background:white; padding:clamp(1rem,4vw,2rem); border:1px solid #cbd9d8; border-radius:14px; margin-top:1.5rem}
+label, dt {display:block; font-weight:650}
+small, footer {display:block; margin:.4rem 0; color:#465c65}
+input {display:block; width:100%; font:inherit; margin:1rem 0; padding:1.3rem .75rem; border:1px dashed #709c97; border-radius:8px; background:#f5f9f8}
+button, input::file-selector-button {font:inherit; border:0; cursor:pointer; border-radius:6px; padding:.6rem .9rem}
+button {background:#125650; color:white; font-weight:650; padding:.8rem 1.35rem}
+button:hover {background:#103f3b}
+footer {margin-top:1rem; font-size:.9rem}
+h2 {margin-top:0}
+.safe {color:#156147}.suspicious {color:#885000}.dangerous {color:#a43239}
+dd {margin:.3rem 0 1rem; overflow-wrap:anywhere}

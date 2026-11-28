@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Code Safety Scanner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body><main>
+  <header><span aria-hidden="true">⌗</span> QR Code Safety Scanner</header>
+  <h1>Inspect a QR code</h1>
+  <p>Upload an image to check the link inside before you open it.</p>
+  <form method="post" action="/scan" enctype="multipart/form-data">
+    <label for="image">QR code image</label>
+    <small id="limits">PNG or JPEG · Up to 5 MiB and 12 megapixels</small>
+    <input type="file" id="image" name="image" accept="image/png,image/jpeg" required aria-describedby="limits">
+    <button>Scan image</button>
+  </form>
+  {% if error %}<section role="alert"><h2>Unable to assess image</h2><p>{{ error }}</p></section>{% endif %}
+  {% if result %}<section>
+    <h2 class="{{ result.verdict|lower }}" data-verdict="{{ result.verdict }}">{{ 'No strong warning detected' if result.verdict == 'Safe' else result.verdict }}</h2>
+    <p>{% if result.verdict == 'Safe' %}Phishing links can pass these checks. Confirm the destination host before sharing personal information.{% elif result.verdict == 'Suspicious' %}The address has warning signs. Verify the destination with the organization that provided the code.{% else %}The address shows strong signs of phishing. Use a trusted address to reach the organization.{% endif %}</p>
+    <dl><dt>Destination host</dt><dd><bdi>{{ result.host }}</bdi></dd>
+    <dt>Decoded URL</dt><dd><code><bdi data-decoded-url>{{ result.url }}</bdi></code></dd></dl>
+    {% if result.reasons %}<h3>Signals found</h3><ul>{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}
+    <p>Rule-based verdict: <strong>{{ 'No strong warning detected' if result.baseline == 'Safe' else result.baseline }}</strong><br>
+    Model risk score: <strong>{{ result.risk }}%</strong></p>
+    <p>The model scores patterns in the hostname. The scanner does not inspect the destination page.</p>
+  </section>{% endif %}
+  <footer>This server processes uploads in memory. The scanner never opens the link.</footer>
+</main></body></html>
