@@ -1,0 +1,167 @@
+{
+  "train": 162453,
+  "validation": 36415,
+  "test": 36502,
+  "threshold_selection": {
+    "warning_threshold": 0.45,
+    "hybrid_warning_f1": 0.736249697890412,
+    "danger_threshold": 0.68,
+    "target_danger_precision": 0.95,
+    "danger_count": 8015,
+    "danger_precision": 0.950093574547723
+  },
+  "rules": {
+    "tn": 20171,
+    "fp": 0,
+    "fn": 16234,
+    "tp": 97,
+    "accuracy": 0.5552572461782916,
+    "precision": 1.0,
+    "recall": 0.005939624027922356,
+    "false_positive_rate": 0.0,
+    "tiers": {
+      "Safe": {
+        "legitimate": 20171,
+        "phishing": 16234
+      },
+      "Suspicious": {
+        "legitimate": 0,
+        "phishing": 84
+      },
+      "Dangerous": {
+        "legitimate": 0,
+        "phishing": 13
+      }
+    },
+    "domain_balanced": {
+      "recall": 0.005618774986818485,
+      "false_positive_rate": 0.0,
+      "balanced_accuracy": 0.5028093874934092
+    },
+    "without_largest_phishing_domain": {
+      "tn": 20171,
+      "fp": 0,
+      "fn": 10516,
+      "tp": 97,
+      "accuracy": 0.6583939708939709,
+      "precision": 1.0,
+      "recall": 0.00913973428813719,
+      "false_positive_rate": 0.0
+    }
+  },
+  "ml": {
+    "tn": 18085,
+    "fp": 2086,
+    "fn": 5665,
+    "tp": 10666,
+    "accuracy": 0.7876554709330995,
+    "precision": 0.8364178168130489,
+    "recall": 0.6531137101218542,
+    "false_positive_rate": 0.10341579495315056,
+    "tiers": {
+      "Safe": {
+        "legitimate": 18085,
+        "phishing": 5665
+      },
+      "Suspicious": {
+        "legitimate": 1675,
+        "phishing": 2119
+      },
+      "Dangerous": {
+        "legitimate": 411,
+        "phishing": 8547
+      }
+    },
+    "domain_balanced": {
+      "recall": 0.31555132268423963,
+      "false_positive_rate": 0.09409216899280291,
+      "balanced_accuracy": 0.6107295768457184
+    },
+    "without_largest_phishing_domain": {
+      "tn": 18085,
+      "fp": 2086,
+      "fn": 5107,
+      "tp": 5506,
+      "accuracy": 0.766339656964657,
+      "precision": 0.7252370916754478,
+      "recall": 0.5187977009328183,
+      "false_positive_rate": 0.10341579495315056
+    }
+  },
+  "hybrid": {
+    "tn": 18085,
+    "fp": 2086,
+    "fn": 5658,
+    "tp": 10673,
+    "accuracy": 0.787847241247055,
+    "precision": 0.8365075632886589,
+    "recall": 0.653542342783663,
+    "false_positive_rate": 0.10341579495315056,
+    "tiers": {
+      "Safe": {
+        "legitimate": 18085,
+        "phishing": 5658
+      },
+      "Suspicious": {
+        "legitimate": 1675,
+        "phishing": 2126
+      },
+      "Dangerous": {
+        "legitimate": 411,
+        "phishing": 8547
+      }
+    },
+    "domain_balanced": {
+      "recall": 0.31617408463348456,
+      "false_positive_rate": 0.09409216899280291,
+      "balanced_accuracy": 0.6110409578203408
+    },
+    "without_largest_phishing_domain": {
+      "tn": 18085,
+      "fp": 2086,
+      "fn": 5100,
+      "tp": 5513,
+      "accuracy": 0.7665670478170478,
+      "precision": 0.7254901960784313,
+      "recall": 0.5194572693866013,
+      "false_positive_rate": 0.10341579495315056
+    }
+  },
+  "ml_to_hybrid": {
+    "additional_true_positives": 7,
+    "additional_false_positives": 0
+  },
+  "concentration": {
+    "legitimate_domains": 19876,
+    "phishing_domains": 6423,
+    "largest_phishing_domain": "web.app",
+    "phishing_urls_in_largest_domain": 5718,
+    "share_of_phishing_urls": 0.3501316514604127
+  },
+  "coverage": {
+    "legitimate": {
+      "samples": 20171,
+      "nonroot_path": 0,
+      "query_or_fragment": 0,
+      "www_prefix": 20171
+    },
+    "phishing": {
+      "samples": 16331,
+      "nonroot_path": 3414,
+      "query_or_fragment": 986,
+      "www_prefix": 5919
+    }
+  },
+  "qr": {
+    "samples": 50,
+    "decoded": 50,
+    "correctly_classified": 35,
+    "image_generation_failures": 0,
+    "request_errors": 0,
+    "decode_failures": 0,
+    "wrong_payload": 0,
+    "missing_verdict": 0,
+    "wrong_verdict": 0,
+    "label_errors": 15
+  }
+}
