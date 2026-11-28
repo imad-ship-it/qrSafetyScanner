@@ -1,0 +1,4 @@
+ada-url==4.1.1
+Flask>=3.1,<4
+Pillow>=11,<14
+zxing-cpp>=3.2,<4
