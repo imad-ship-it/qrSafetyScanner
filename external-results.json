@@ -1,0 +1,195 @@
+{
+  "source_doi": "10.17632/c2gw7fy2j4.3",
+  "csv_sha256": "21093e2902e5441c86a6daf95e86e7c332046e477fdf109a579d7bd81e586d6c",
+  "model_sha256": "739545c2d058008468ce33b579f8d024230a92ae12a1de7d88443c3a3aab7b5c",
+  "filtering": {
+    "source_rows": 11430,
+    "duplicate_rows": 1,
+    "excluded_primary_corpus_domain": 2959,
+    "unsupported_urls": 8,
+    "evaluated": 8462
+  },
+  "rules": {
+    "tn": 4363,
+    "fp": 6,
+    "fn": 3968,
+    "tp": 125,
+    "accuracy": 0.5303710706688726,
+    "precision": 0.9541984732824428,
+    "recall": 0.0305399462496946,
+    "false_positive_rate": 0.001373311970702678,
+    "tiers": {
+      "Safe": {
+        "legitimate": 4363,
+        "phishing": 3968
+      },
+      "Suspicious": {
+        "legitimate": 6,
+        "phishing": 123
+      },
+      "Dangerous": {
+        "legitimate": 0,
+        "phishing": 2
+      }
+    },
+    "domain_balanced": {
+      "recall": 0.03556819720980631,
+      "false_positive_rate": 0.0006015037593984962,
+      "balanced_accuracy": 0.5174833467252039
+    },
+    "without_largest_phishing_domain": {
+      "tn": 4363,
+      "fp": 6,
+      "fn": 3617,
+      "tp": 125,
+      "accuracy": 0.5533226482554555,
+      "precision": 0.9541984732824428,
+      "recall": 0.03340459647247461,
+      "false_positive_rate": 0.001373311970702678
+    }
+  },
+  "ml": {
+    "tn": 3638,
+    "fp": 731,
+    "fn": 2513,
+    "tp": 1580,
+    "accuracy": 0.6166390924131411,
+    "precision": 0.683686715707486,
+    "recall": 0.38602492059613974,
+    "false_positive_rate": 0.16731517509727625,
+    "tiers": {
+      "Safe": {
+        "legitimate": 3638,
+        "phishing": 2513
+      },
+      "Suspicious": {
+        "legitimate": 474,
+        "phishing": 471
+      },
+      "Dangerous": {
+        "legitimate": 257,
+        "phishing": 1109
+      }
+    },
+    "domain_balanced": {
+      "recall": 0.32750237031017204,
+      "false_positive_rate": 0.14372568353032125,
+      "balanced_accuracy": 0.5918883433899254
+    },
+    "without_largest_phishing_domain": {
+      "tn": 3638,
+      "fp": 731,
+      "fn": 2513,
+      "tp": 1229,
+      "accuracy": 0.6000493157440513,
+      "precision": 0.6270408163265306,
+      "recall": 0.3284339925173704,
+      "false_positive_rate": 0.16731517509727625
+    }
+  },
+  "hybrid": {
+    "tn": 3632,
+    "fp": 737,
+    "fn": 2509,
+    "tp": 1584,
+    "accuracy": 0.6164027416686363,
+    "precision": 0.6824644549763034,
+    "recall": 0.38700219887612997,
+    "false_positive_rate": 0.16868848706797895,
+    "tiers": {
+      "Safe": {
+        "legitimate": 3632,
+        "phishing": 2509
+      },
+      "Suspicious": {
+        "legitimate": 480,
+        "phishing": 475
+      },
+      "Dangerous": {
+        "legitimate": 257,
+        "phishing": 1109
+      }
+    },
+    "domain_balanced": {
+      "recall": 0.32859948530407695,
+      "false_positive_rate": 0.14432718728971974,
+      "balanced_accuracy": 0.5921361490071786
+    },
+    "without_largest_phishing_domain": {
+      "tn": 3632,
+      "fp": 737,
+      "fn": 2509,
+      "tp": 1233,
+      "accuracy": 0.5998027370237948,
+      "precision": 0.6258883248730964,
+      "recall": 0.32950293960448956,
+      "false_positive_rate": 0.16868848706797895
+    }
+  },
+  "ml_to_hybrid": {
+    "additional_true_positives": 4,
+    "additional_false_positives": 6
+  },
+  "concentration": {
+    "legitimate_domains": 3325,
+    "phishing_domains": 2461,
+    "largest_phishing_domain": "duilawyeryork.com",
+    "phishing_urls_in_largest_domain": 351,
+    "share_of_phishing_urls": 0.08575616906914243
+  },
+  "coverage": {
+    "legitimate": {
+      "samples": 4369,
+      "nonroot_path": 2564,
+      "query_or_fragment": 140,
+      "www_prefix": 3000
+    },
+    "phishing": {
+      "samples": 4093,
+      "nonroot_path": 3608,
+      "query_or_fragment": 1026,
+      "www_prefix": 1112
+    }
+  },
+  "legitimate_deep_links": {
+    "tested": 2579,
+    "flagged": 495
+  },
+  "official_qr_uploads": [
+    {
+      "use": "Restaurant menu",
+      "source": "https://www.mcdonalds.com/us/en-us/full-menu.html",
+      "http_status": 200,
+      "exact_payload": true,
+      "tier": "Safe"
+    },
+    {
+      "use": "Museum visitor guide",
+      "source": "https://www.metmuseum.org/plan-your-visit",
+      "http_status": 200,
+      "exact_payload": true,
+      "tier": "Safe"
+    },
+    {
+      "use": "Payment information",
+      "source": "https://www.irs.gov/payments",
+      "http_status": 200,
+      "exact_payload": true,
+      "tier": "Safe"
+    },
+    {
+      "use": "Park visitor guide",
+      "source": "https://www.nps.gov/yell/planyourvisit/index.htm",
+      "http_status": 200,
+      "exact_payload": true,
+      "tier": "Safe"
+    },
+    {
+      "use": "Transit journey planner",
+      "source": "https://tfl.gov.uk/plan-a-journey/",
+      "http_status": 200,
+      "exact_payload": true,
+      "tier": "Suspicious"
+    }
+  ]
+}
