@@ -1,0 +1,80 @@
+{
+  "revision": "f0f1a94439db0300ff0c4618f4e0a41aa630aeac",
+  "corpus_sha256": "6be7c80bbb59e9eea6e5d59709fbee7b7bce8519753ceb6aa3784de9baf4631c",
+  "model_sha256": "739545c2d058008468ce33b579f8d024230a92ae12a1de7d88443c3a3aab7b5c",
+  "distinct_expected_urls": 1,
+  "url_photos_passed": 9,
+  "unsupported_controls_passed": 1,
+  "cases": [
+    {
+      "image": "01.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "02.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "03.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "04.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "05.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "06.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "07.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "08.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "09.png",
+      "expected": "url",
+      "status": 200,
+      "verdict": "Suspicious",
+      "passed": true
+    },
+    {
+      "image": "10.png",
+      "expected": "unsupported",
+      "status": 400,
+      "verdict": null,
+      "passed": true
+    }
+  ]
+}
