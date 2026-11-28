@@ -1,0 +1,25 @@
+{
+  "weights": {
+    "host length": 5.194401625877048,
+    "host digits": 3.9126993330603312,
+    "host hyphens": 1.6218871992049713,
+    "domain labels": -1.132134963625001,
+    "longest label": -3.605095174728122,
+    "longest digit run": -2.207234120046667,
+    "distinct host characters": -0.5996841313779127,
+    "longest consonant run": 0.8992456070992009
+  },
+  "intercept": -5.095881391528354,
+  "centers": {
+    "host length": 2.8719441530994163,
+    "host digits": 0.2688687660450245,
+    "host hyphens": 0.1534191891116276,
+    "domain labels": 1.20887343298022,
+    "longest label": 2.453198108113333,
+    "longest digit run": 0.22638981091313887,
+    "distinct host characters": 2.5425474143059175,
+    "longest consonant run": 1.290365592870041
+  },
+  "threshold": 0.45,
+  "high": 0.68
+}
