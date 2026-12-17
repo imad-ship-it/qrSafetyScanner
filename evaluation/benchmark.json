@@ -1,0 +1,147 @@
+{
+  "source_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "original_train": 162453,
+  "extra": 1294,
+  "extra_legitimate": 778,
+  "extra_legitimate_deep_links": 560,
+  "validation": 36415,
+  "models": {
+    "logistic": {
+      "validation": {
+        "warning_threshold": 0.35,
+        "hybrid_warning_f1": 0.7358454718176061,
+        "danger_threshold": 0.68,
+        "target_danger_precision": 0.95,
+        "danger_count": 7973,
+        "danger_precision": 0.9505832183619717
+      },
+      "primary": {
+        "tn": 16428,
+        "fp": 3743,
+        "fn": 4493,
+        "tp": 11838,
+        "accuracy": 0.774368527751904,
+        "precision": 0.7597715165907195,
+        "recall": 0.7248790643561325,
+        "false_positive_rate": 0.18556343265083536,
+        "domain_recall": 0.4123478064522494,
+        "legitimate_deep_links": 0,
+        "deep_link_alerts": 0
+      },
+      "independent": {
+        "tn": 3322,
+        "fp": 1047,
+        "fn": 2126,
+        "tp": 1967,
+        "accuracy": 0.6250295438430631,
+        "precision": 0.652621101526211,
+        "recall": 0.4805765941851942,
+        "false_positive_rate": 0.2396429388876173,
+        "domain_recall": 0.4268590004063389,
+        "legitimate_deep_links": 2579,
+        "deep_link_alerts": 642
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "warning_threshold": 0.3,
+        "hybrid_warning_f1": 0.7597021518268442,
+        "danger_threshold": 0.56,
+        "target_danger_precision": 0.95,
+        "danger_count": 9362,
+        "danger_precision": 0.9504379406109805
+      },
+      "primary": {
+        "tn": 16653,
+        "fp": 3518,
+        "fn": 3936,
+        "tp": 12395,
+        "accuracy": 0.7957920113966358,
+        "precision": 0.7789228932319487,
+        "recall": 0.7589859775886351,
+        "false_positive_rate": 0.174408804719647,
+        "domain_recall": 0.4765674930012722,
+        "legitimate_deep_links": 0,
+        "deep_link_alerts": 0
+      },
+      "independent": {
+        "tn": 3269,
+        "fp": 1100,
+        "fn": 2097,
+        "tp": 1996,
+        "accuracy": 0.622193334909005,
+        "precision": 0.6447028423772609,
+        "recall": 0.4876618617151234,
+        "false_positive_rate": 0.25177386129549095,
+        "domain_recall": 0.43686509548963837,
+        "legitimate_deep_links": 2579,
+        "deep_link_alerts": 649
+      }
+    },
+    "xgboost": {
+      "validation": {
+        "warning_threshold": 0.35,
+        "hybrid_warning_f1": 0.7569806999225303,
+        "danger_threshold": 0.56,
+        "target_danger_precision": 0.95,
+        "danger_count": 10205,
+        "danger_precision": 0.9508084272415482
+      },
+      "primary": {
+        "tn": 17909,
+        "fp": 2262,
+        "fn": 4674,
+        "tp": 11657,
+        "accuracy": 0.8099830146293354,
+        "precision": 0.8374883253107264,
+        "recall": 0.7137958483865042,
+        "false_positive_rate": 0.11214119280154677,
+        "domain_recall": 0.40285852560708857,
+        "legitimate_deep_links": 0,
+        "deep_link_alerts": 0
+      },
+      "independent": {
+        "tn": 3524,
+        "fp": 845,
+        "fn": 2343,
+        "tp": 1750,
+        "accuracy": 0.6232569132592768,
+        "precision": 0.674373795761079,
+        "recall": 0.4275592474957244,
+        "false_positive_rate": 0.19340810254062715,
+        "domain_recall": 0.37384870648787755,
+        "legitimate_deep_links": 2579,
+        "deep_link_alerts": 536
+      }
+    }
+  },
+  "baseline": {
+    "primary": {
+      "tn": 18085,
+      "fp": 2086,
+      "fn": 5658,
+      "tp": 10673,
+      "accuracy": 0.787847241247055,
+      "precision": 0.8365075632886589,
+      "recall": 0.653542342783663,
+      "false_positive_rate": 0.10341579495315056,
+      "domain_recall": 0.31617408463348456,
+      "legitimate_deep_links": 0,
+      "deep_link_alerts": 0
+    },
+    "independent": {
+      "tn": 3632,
+      "fp": 737,
+      "fn": 2509,
+      "tp": 1584,
+      "accuracy": 0.6164027416686363,
+      "precision": 0.6824644549763034,
+      "recall": 0.38700219887612997,
+      "false_positive_rate": 0.16868848706797895,
+      "domain_recall": 0.32859948530407695,
+      "legitimate_deep_links": 2579,
+      "deep_link_alerts": 495
+    }
+  },
+  "validation_winner": "random_forest"
+}

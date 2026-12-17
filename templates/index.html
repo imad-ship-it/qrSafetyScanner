@@ -1,31 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QR Code Safety Scanner</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QRShield • Destination inspector</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
 </head>
-<body><main>
-  <header><span aria-hidden="true">⌗</span> QR Code Safety Scanner</header>
-  <h1>Inspect a QR code</h1>
-  <p>Upload an image to check the link inside before you open it.</p>
-  <form method="post" action="/scan" enctype="multipart/form-data">
-    <label for="image">QR code image</label>
-    <small id="limits">PNG or JPEG · Up to 5 MiB and 12 megapixels</small>
-    <input type="file" id="image" name="image" accept="image/png,image/jpeg" required aria-describedby="limits">
-    <button>Scan image</button>
-  </form>
-  {% if error %}<section role="alert"><h2>Unable to assess image</h2><p>{{ error }}</p></section>{% endif %}
-  {% if result %}<section>
-    <h2 class="{{ result.verdict|lower }}" data-verdict="{{ result.verdict }}">{{ 'No strong warning detected' if result.verdict == 'Safe' else result.verdict }}</h2>
-    <p>{% if result.verdict == 'Safe' %}Phishing links can pass these checks. Confirm the destination host before sharing personal information.{% elif result.verdict == 'Suspicious' %}The address has warning signs. Verify the destination with the organization that provided the code.{% else %}The address shows strong signs of phishing. Use a trusted address to reach the organization.{% endif %}</p>
-    <dl><dt>Destination host</dt><dd><bdi>{{ result.host }}</bdi></dd>
-    <dt>Decoded URL</dt><dd><code><bdi data-decoded-url>{{ result.url }}</bdi></code></dd></dl>
-    {% if result.reasons %}<h3>Signals found</h3><ul>{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}
-    <p>Rule-based verdict: <strong>{{ 'No strong warning detected' if result.baseline == 'Safe' else result.baseline }}</strong><br>
-    Model risk score: <strong>{{ result.risk }}%</strong></p>
-    <p>The model scores patterns in the hostname. The scanner does not inspect the destination page.</p>
-  </section>{% endif %}
-  <footer>This server processes uploads in memory. The scanner never opens the link.</footer>
+<body>
+<header><div class="wrap"><strong><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 2L30 7V17Q29 28 16 34Q3 28 2 17V7Z"/><path d="M9 11h4v4H9zM19 11h4v4h-4zM9 20h4v4H9zM19 19v4h4"/></svg>QRShield</strong>
+<nav><a href="/">Scanner</a><a href="#research">Research</a><button class="sub" id="theme">Light mode</button></nav></div></header>
+<main class="wrap">
+{% set reports = [result] if result else results|default([]) %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% for r in reports %}
+<article class="report" data-host="{{ r.host }}">
+<small>{{ r.filename or 'URL check' }}</small>
+<h2 class="{{ r.verdict|lower }}" data-verdict="{{ r.verdict }}">{{ 'No strong warning detected' if r.verdict=='Safe' else r.verdict }}</h2>
+<p>Confirm the destination independently before sharing information. The scanner does not inspect the page or follow redirects.</p>
+{% if r.profile %}<h3>{{ 'Exact destination match' if r.matches else 'Destination mismatch' }}</h3>
+<p>{{ r.profile }} expects <bdi>{{ r.expected }}</bdi>. A match confirms only the address.</p>{% endif %}
+<dl><dt>Destination host</dt><dd><bdi>{{ r.host }}</bdi></dd>
+<dt>Domain</dt><dd>{{ r.domain }}</dd>
+<dt>Decoded URL</dt><dd><code><bdi data-decoded-url>{{ r.url }}</bdi></code></dd></dl>
+<p>{{ r.scheme }} · {{ r.depth }} path segments · {{ r.parameters }} query parameters</p>
+<h3>Detection evidence</h3>
+<p>Rule verdict · {{ 'No strong warning' if r.baseline=='Safe' else r.baseline }} &nbsp; / &nbsp; Hostname model · {{ r.risk }} out of 100</p>
+<meter value="{{ r.risk }}" max="100" aria-label="Model score"></meter>
+<p>This score measures hostname patterns. It is not a verified probability of phishing.</p>
+{% for reason in r.reasons %}<p>{{ reason }}</p>{% endfor %}
+{% if r.notes %}<h3>Additional observations · unscored</h3>{% for n in r.notes %}<p>{{ n }}</p>{% endfor %}{% endif %}
+{% if ':' not in r.host and '.' in r.host %}
+<details class="online"><summary>Optional online reputation check</summary>
+<p>Opening VirusTotal shares the host with that service. Avoid sharing private names. No result is imported into this report.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://www.virustotal.com/gui/{{ 'ip-address' if r.host[-1].isdigit() else 'domain' }}/{{ r.host }}">Look up {{ r.host }} on VirusTotal ↗</a></details>
+{% endif %}
+</article>
+{% endfor %}
+{% if reports %}<button id="print">Print or save PDF</button>{% endif %}
+<div class="workspace">
+<section><small class="status">● &nbsp; Offline analysis</small>
+<h1>Inspect a destination</h1><p>See where a code leads before opening it.</p>
+<label>Expected destination<select id="profile" name="profile" form="upload">
+<option value="">No comparison</option>{% for name in config.DESTINATIONS %}<option {% if reports and reports[0].profile==name %}selected{% endif %}>{{ name }}</option>{% endfor %}
+</select></label>
+<div class="tabs"><button data-panel="upload">QR images</button><button data-panel="link">Paste URL</button><button data-panel="camera">Camera</button></div>
+<form id="upload" method="post" action="/scan" enctype="multipart/form-data">
+<label id="drop"><svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 16V4H16M32 4H44V16M44 32V44H32M16 44H4V32M11 11H20V20H11ZM28 11H37V20H28ZM11 28H20V37H11ZM28 28V37H37M36 28H38"/></svg>
+<b>Drop QR images here or browse</b>
+<span>Up to 8 PNG or JPEG images · 5 MiB total · 12 MP each</span>
+<input type="file" name="image" id="image" accept="image/png,image/jpeg" required multiple></label>
+<button class="primary">Scan images →</button></form>
+<form hidden id="link" method="post" action="/url"><input type="hidden" name="profile" id="url-profile"><label>Full web address<input type="url" maxlength="4096" name="url" placeholder="https://example.org" required></label><button class="primary">Inspect URL →</button></form>
+<div hidden id="camera"><video muted autoplay playsinline></video><p id="feedback" role="status"></p><button id="start">Start camera</button> <button disabled id="snap">Capture &amp; scan</button> <button id="stop">Stop</button></div>
+<p class="hint">Uploads are processed in memory. QRShield never opens the destination.</p>
+</section>
+<aside><small>Local activity</small><h2>Session overview</h2>
+<div id="stats"></div><h3>Recent hosts</h3><ol id="history"></ol>
+<label><input type="checkbox" id="remember"> Remember hosts in this tab</label>
+<button id="clear" class="sub">Clear session</button></aside></div>
+{% if benchmark %}
+<section id="research"><small>Research · 8,462 held-out URLs</small><h2>How the models compare</h2>
+<p>All models include URL rules. Higher recall catches more phishing links. Lower false alarms spare more legitimate links.</p>
+<table><thead><tr><th>Detector</th><th>Recall</th><th>False alarms</th><th>Precision</th></tr></thead><tbody>
+{% for name,m in [('Original · live', benchmark.baseline),('Logistic',benchmark.models.logistic),('Random forest',benchmark.models.random_forest),('XGBoost',benchmark.models.xgboost)] %}
+<tr><td>{{ name }}</td>{% for key in ['recall','false_positive_rate','precision'] %}<td>{{ '%.2f'|format(100*m.independent[key]) }}%<meter aria-label="{{ key }}" value="{{ m.independent[key] }}" max="1"></meter></td>{% endfor %}</tr>
+{% endfor %}</tbody></table></section>{% endif %}
 </main></body></html>

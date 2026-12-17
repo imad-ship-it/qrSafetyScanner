@@ -1,0 +1,52 @@
+{
+  "primary": {
+    "samples": 200,
+    "decoded": 200,
+    "correctly_classified": 143,
+    "image_generation_failures": 0,
+    "request_errors": 0,
+    "decode_failures": 0,
+    "wrong_payload": 0,
+    "missing_verdict": 0,
+    "wrong_verdict": 0,
+    "label_errors": 57
+  },
+  "independent": {
+    "samples": 200,
+    "decoded": 200,
+    "correctly_classified": 124,
+    "image_generation_failures": 0,
+    "request_errors": 0,
+    "decode_failures": 0,
+    "wrong_payload": 0,
+    "missing_verdict": 0,
+    "wrong_verdict": 0,
+    "label_errors": 76
+  },
+  "controlled": {
+    "clean": {
+      "attempts": 60,
+      "decoded": 60,
+      "matches": 20,
+      "mismatches": 40,
+      "median_ms": 7.82,
+      "p95_ms": 16.62
+    },
+    "tilted": {
+      "attempts": 60,
+      "decoded": 60,
+      "matches": 20,
+      "mismatches": 40,
+      "median_ms": 15.62,
+      "p95_ms": 44.01
+    },
+    "blurred": {
+      "attempts": 60,
+      "decoded": 60,
+      "matches": 20,
+      "mismatches": 40,
+      "median_ms": 11.01,
+      "p95_ms": 27.91
+    }
+  }
+}

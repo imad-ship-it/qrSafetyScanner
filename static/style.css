@@ -1,19 +1,24 @@
-:root {font-family: Inter, "Segoe UI", sans-serif; color:#182e39; background:#f2f6f7}
-* {box-sizing:border-box}
-body {margin:0}
-main {width:min(100% - 2rem, 40rem); margin:clamp(2rem,8vh,5rem) auto}
-header {display:flex; align-items:center; gap:.65rem; font-weight:650}
-header span {background:#124c48; color:white; padding:.2rem .65rem; border-radius:8px; font-size:1.7rem}
-h1 {letter-spacing:-.045em; font-size:clamp(2.35rem,7vw,3.7rem); margin:2.5rem 0 .5rem}
-p, li, footer {line-height:1.6}
-form, section {background:white; padding:clamp(1rem,4vw,2rem); border:1px solid #cbd9d8; border-radius:14px; margin-top:1.5rem}
-label, dt {display:block; font-weight:650}
-small, footer {display:block; margin:.4rem 0; color:#465c65}
-input {display:block; width:100%; font:inherit; margin:1rem 0; padding:1.3rem .75rem; border:1px dashed #709c97; border-radius:8px; background:#f5f9f8}
-button, input::file-selector-button {font:inherit; border:0; cursor:pointer; border-radius:6px; padding:.6rem .9rem}
-button {background:#125650; color:white; font-weight:650; padding:.8rem 1.35rem}
-button:hover {background:#103f3b}
-footer {margin-top:1rem; font-size:.9rem}
-h2 {margin-top:0}
-.safe {color:#156147}.suspicious {color:#885000}.dangerous {color:#a43239}
-dd {margin:.3rem 0 1rem; overflow-wrap:anywhere}
+:root{color-scheme:dark;--bg:#091321;--card:#101f32;--edge:#2b4057;--text:#f2f7fc;--muted:#afc1d6;--mint:#5be3c3;--amber:#ffc675;--red:#ff9191;font:16px/1.55 "Segoe UI",sans-serif}
+.light{color-scheme:light;--bg:#edf3fa;--card:white;--edge:#cedbe6;--text:#122437;--muted:#425a72;--mint:#087463;--red:#b02936;--amber:#945100}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}
+.wrap{width:min(1100px,94%);margin:auto}header{border-bottom:1px solid var(--edge);margin-bottom:38px}
+header .wrap,nav,strong,.tabs{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .wrap{justify-content:space-between;padding:18px 0}strong{gap:9px;font-size:23px;letter-spacing:-1px}
+svg,small,.safe{color:var(--mint)}small{text-transform:uppercase;letter-spacing:2px;font:bold 12px monospace}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}
+button,select,input:not([type=checkbox]){border:1px solid var(--edge);border-radius:9px;background:var(--bg);padding:10px 14px}
+button,a{cursor:pointer;font-weight:600;font-size:14px}
+button:hover,a:hover,button.active{color:var(--mint);border-color:var(--mint)}
+button:disabled{opacity:.5}.primary{background:#5be3c3;color:#0a2335;width:100%;font-size:16px;padding:14px;margin-top:18px}.primary:hover{background:#97fce4;color:#09202d}
+.workspace{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;margin:24px 0}
+section,aside,article,.error{background:var(--card);border:1px solid var(--edge);padding:clamp(18px,3vw,34px);border-radius:20px;min-width:0;overflow-wrap:anywhere}
+article,#research{margin-bottom:24px}h1,h2{letter-spacing:-.04em;line-height:1.14;margin:12px 0}h1{font-size:clamp(30px,4vw,44px)}h2{font-size:27px}
+p,span,dt,ol,.hint{color:var(--muted)}.hint,span,label,.sub{font-size:14px}.tabs{gap:8px;margin:24px 0}
+#drop{display:grid;justify-items:center;gap:10px;padding:24px 8px;cursor:pointer;text-align:center;border:2px dashed var(--edge);border-radius:12px;background:var(--bg)}#drop:hover{border-color:var(--mint)}
+input:not([type=checkbox]),select,video,meter{display:block;width:100%;max-width:100%;margin:8px 0}#image{max-width:min(300px,72vw);border:none}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--edge);text-align:left;padding:12px 4px}
+meter{height:10px;accent-color:var(--mint)}meter::-webkit-meter-optimum-value{background:var(--mint)}
+dd{margin:2px 0 12px;font-weight:bold}.dangerous,.error{color:var(--red)}.suspicious{color:var(--amber)}
+#stats div{padding:10px 0;border-bottom:1px solid var(--edge)}ol{padding-left:20px}#clear{display:block;margin-top:14px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}table{font-size:12px}.tabs button{padding:9px}header{margin-bottom:16px}}
+@media print{header,.workspace,#research,button,.online{display:none}body,article,article *{background:white!important;color:black!important}article{break-inside:avoid}}

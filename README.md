@@ -1,4 +1,24 @@
-# QR Code Safety Scanner
+# QRShield
+
+Run the local scanner with the instructions below. Try **University fees (demo)** and upload `demo/fees.png` and `demo/substitution.png` together. The first address matches the local record. The second changes the host and must produce a destination mismatch. Both examples use reserved example domains. The comparison is exact, including the path, query and fragment. Any change raises the top alert. An exact match never cancels a warning. To add profiles, edit `destinations.json` using independently confirmed full addresses and restart Flask. Protect that file. This is an address comparison and provides no proof of a QR issuer's identity.
+
+The scanner accepts pasted HTTP(S) addresses, camera captures on localhost or HTTPS, or up to eight images per batch. The camera sends one frame when you press Capture. Total uploads are limited to approximately 5 MiB per request and 12 megapixels per image. The optional host history retains six hosts in browser session storage. Clear the session before sharing a device. Printed reports contain complete URLs which may include private data. Keep the local server on loopback. Only the manual VirusTotal link opens an external service and discloses the hostname to that service.
+
+The detector retains the original model. Brand similarity, path and query observations are advisory. None changes the statistical score. A selected destination profile can independently raise an alert. The dashboard uses stored experimental results, separate from tab activity.
+
+## Reproduce the QRShield experiments
+
+After installing the training requirements below, run these in order with both source files present.
+
+```powershell
+.\.venv\Scripts\python -m unittest discover -s tests -v
+.\.venv\Scripts\python benchmark.py
+.\.venv\Scripts\python experiment.py
+```
+
+The first experiment writes `evaluation/benchmark.json` without replacing the live model. It adds 1,294 previously excluded, distinct URLs only on primary training domains. All candidates use the same eight hostname features and validation threshold policy. Both test sets remain domain-disjoint from training. The second collection now contributes training examples, so the new external test is a domain holdout, not a fully unseen source. Random forest won validation F1 but raised the external false-positive rate from 16.87% to 25.18%. Restart the app to reload updated metrics.
+
+The second experiment writes `evaluation/workflow.json` for 400 labeled codes and 180 synthetic comparison trials. Timing varies by machine. To repeat the optional UI check with installed Chrome, install `playwright==1.66.0` in the virtual environment and run `browser_check.py`. It uses a simulated camera. The original training commands below overwrite baseline files and are unnecessary for the new experiments.
 
 Upload a PNG or JPEG to inspect a QR link before opening it. The Flask app displays the original QR text, the browser-normalized destination hostname, the rule-based verdict and the model score. It processes uploads in memory without contacting the destination.
 
@@ -30,7 +50,7 @@ The independent benchmark uses the version 3 dataset by Abdelhakim Hannousse and
 
 Both reports count Suspicious and Dangerous as alerts. URL-level recall weights each phishing URL equally. Domain-balanced recall first calculates recall within each phishing registrable domain and weights those domains equally. Each report also gives confusion counts, labels within each verdict tier, and performance after excluding the largest phishing domain.
 
-## Measured results
+## Original baseline results
 
 | Corpus | Method | Precision | Recall | False-positive rate | Domain-balanced recall |
 | --- | --- | ---: | ---: | ---: | ---: |
